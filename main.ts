@@ -32,7 +32,10 @@ if (chars < 1 || chars > MAX_CHARS) {
   fail(`line is ${chars} characters, must be 1 to ${MAX_CHARS}`);
 }
 if (LINE.trim().length === 0) fail('line is only whitespace');
+if (LINE !== LINE.trim()) fail('line must not start or end with whitespace');
 if (LINE.includes('\n')) fail('line must be a single line');
+// A complete sentence ends with a terminator.
+if (!/[.!?]$/.test(LINE)) fail('line must end with a sentence terminator');
 // The bounty wants a single sentence: after the final terminator there must
 // be no other sentence-ending punctuation inside the line.
 const body = LINE.replace(/[.!?]$/, '');
